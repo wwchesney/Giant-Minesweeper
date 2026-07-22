@@ -21,8 +21,6 @@ const Renderer = (() => {
         drawCell(ctx, col * cellSize + offsetPxX, row * cellSize + offsetPxY, cellSize, viewX + col, viewY + row, game);
       }
     }
-
-    drawRegionBoundary(ctx, viewX, viewY, cellSize, offsetPxX, offsetPxY);
   }
 
   function drawCell(ctx, px, py, size, x, y, game) {
@@ -95,21 +93,6 @@ const Renderer = (() => {
     ctx.lineTo(px + size * 0.68, py + size * 0.35);
     ctx.closePath();
     ctx.fill();
-  }
-
-  function drawRegionBoundary(ctx, viewX, viewY, cellSize, offsetPxX = 0, offsetPxY = 0) {
-    const r = Grid.REGION;
-    const px1 = (r.minX - viewX) * cellSize + offsetPxX;
-    const py1 = (r.minY - viewY) * cellSize + offsetPxY;
-    const px2 = (r.maxX + 1 - viewX) * cellSize + offsetPxX;
-    const py2 = (r.maxY + 1 - viewY) * cellSize + offsetPxY;
-
-    ctx.save();
-    ctx.strokeStyle = '#ffb300';
-    ctx.lineWidth = 2;
-    ctx.setLineDash([6, 4]);
-    ctx.strokeRect(px1, py1, px2 - px1, py2 - py1);
-    ctx.restore();
   }
 
   return { draw };
