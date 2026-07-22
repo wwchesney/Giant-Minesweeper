@@ -80,7 +80,7 @@
     Timer.stop();
     overlayMessage.textContent = status === 'won'
       ? 'Region cleared — you win! 🎉'
-      : 'Boom! You hit a mine.';
+      : 'U SUCK';
     overlay.classList.remove('hidden');
     render();
   }
