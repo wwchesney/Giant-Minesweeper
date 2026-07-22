@@ -1,0 +1,99 @@
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: #2b2b2b;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+}
+
+#hud {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 10px 16px;
+  background: #1f1f1f;
+  color: #eee;
+  font-variant-numeric: tabular-nums;
+  border-bottom: 2px solid #444;
+  flex-shrink: 0;
+}
+
+.hud-item {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.hud-hint {
+  font-size: 12px;
+  color: #999;
+  flex: 1;
+}
+
+#restart-btn, #overlay-restart-btn {
+  background: #3a7bd5;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+#restart-btn:hover, #overlay-restart-btn:hover {
+  background: #4a8be5;
+}
+
+#canvas-container {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+
+#game-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+}
+
+#game-canvas.dragging {
+  cursor: grabbing;
+}
+
+#overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.55);
+}
+
+#overlay.hidden {
+  display: none;
+}
+
+#overlay-box {
+  background: #1f1f1f;
+  color: #fff;
+  padding: 32px 40px;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+}
+
+#overlay-message {
+  font-size: 22px;
+  font-weight: 700;
+  margin: 0 0 20px 0;
+}

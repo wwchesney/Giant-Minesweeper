@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Giant Minesweeper</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="hud">
+    <div class="hud-item">⏱ <span id="timer">00:00</span></div>
+    <div class="hud-item">🚩 <span id="mines-left">0</span></div>
+    <div class="hud-item">📍 <span id="coords">(0, 0)</span></div>
+    <div class="hud-hint">Arrows/WASD/drag scroll · Left-click reveal/chord · Right-click flag · Scroll/± zoom</div>
+    <button id="restart-btn">New Game</button>
+  </div>
+
+  <div id="canvas-container">
+    <canvas id="game-canvas"></canvas>
+    <div id="overlay" class="hidden">
+      <div id="overlay-box">
+        <p id="overlay-message"></p>
+        <button id="overlay-restart-btn">Play Again</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="grid.js"></script>
+  <script src="timer.js"></script>
+  <script src="render.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
